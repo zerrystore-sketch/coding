@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Diskon - Fazri</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      font-size: 14px;
+      color: #444;
+      float: left;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #2575fc;
+      outline: none;
+      box-shadow: 0 0 5px rgba(37,117,252,0.5);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #dd2476, #ff512f);
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e9f7ef;
+      border-radius: 8px;
+      color: #2e7d32;
+      font-weight: bold;
+      text-align: center;
+    }
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kalkulator Diskon</h2>
+    <label for="harga">Harga Barang (Rp)</label>
+    <input type="number" id="harga" placeholder="Contoh: 10000">
+
+    <label for="diskon">Diskon (%)</label>
+    <input type="number" id="diskon" placeholder="Contoh: 20">
+
+    <label for="jumlah">Jumlah Barang</label>
+    <input type="number" id="jumlah" placeholder="Masukkan jumlah" value="1">
+
+    <button onclick="hitungDiskon()">Hitung</button>
+
+    <div class="result" id="hasil">Total harga akan muncul di sini</div>
+
+    <div class="footer"><strong>Nazwacomelll</strong></div>
+  </div>
+
+  <script>
+    function formatRupiah(angka) {
+      return angka.toLocaleString("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0
+      });
+    }
+
+    function hitungDiskon() {
+      let harga = parseFloat(document.getElementById("harga").value);
+      let diskon = parseFloat(document.getElementById("diskon").value);
+      let jumlah = parseInt(document.getElementById("jumlah").value);
+
+      if (isNaN(harga) || isNaN(diskon) || isNaN(jumlah)) {
+        document.getElementById("hasil").innerHTML = "⚠️ Harap isi semua kolom!";
+        return;
+      }
+
+      let totalSebelumDiskon = harga * jumlah;
+      let potongan = (diskon / 100) * totalSebelumDiskon;
+      let totalAkhir = totalSebelumDiskon - potongan;
+
+      document.getElementById("hasil").innerHTML = 
+        "Total Sebelum Diskon: <br>" + formatRupiah(totalSebelumDiskon) + "<br><br>" +
+        "Potongan Diskon: <br>" + formatRupiah(potongan) + "<br><br>" +
+        "<strong>Total Bayar: " + formatRupiah(totalAkhir) + "</strong>";
+    }
+  </script>
+</body>
+</html>
